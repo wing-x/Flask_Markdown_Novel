@@ -45,7 +45,10 @@ description: 小説プロジェクトの新規作成。指定したフォルダ�
 
 #### 単体作品のテンプレート
 
-以下の5ファイルを作成：
+以下の7ファイルを作成：
+
+- character.md / plot.md / plot_draft.md / idea_notes.md / worldbuilding.md（下記テンプレート）
+- rules.md / state_log.md（共通テンプレートからコピー。後述「運用ファイルの生成」参照）
 
 **character.md:**
 ```
@@ -64,25 +67,27 @@ description: 小説プロジェクトの新規作成。指定したフォルダ�
 
 ```
 
-**plot.md:**
+**plot.md:**（執筆用の簡潔版。通常は `/novel-plot` モードAで plot_draft.md から生成するため、ここでは空テンプレートのみ）
 ```
 # プロット
 
 ## あらすじ
 
-## 第一章
+### 第1話「」
 
-## 第二章
+### 第2話「」
 
 ## 結末
 
 ```
 
-**plot_draft.md:**
+**plot_draft.md:**（プロットの本体＝詳細版。`/novel-plot` で作り込む）
 ```
 # プロット展開案
 
 ```
+
+> プロットファイルの役割・優先順位・見出し規約は `.claude/skills/_shared/references/plot-sources.md` を参照。
 
 **idea_notes.md:**
 ```
@@ -184,6 +189,20 @@ description: 小説プロジェクトの新規作成。指定したフォルダ�
 - 光:
 
 ```
+
+#### 運用ファイルの生成（rules.md / state_log.md）
+
+`/novel-check-rules` と `/novel-check-state` は、それぞれ以下のファイルを前提とする。後から作り忘れないよう、プロジェクト作成時に共通テンプレートから生成しておく。
+
+| 生成先 | コピー元 | 用途 |
+|---|---|---|
+| `projects/$ARGUMENTS/rules.md` | `.claude/skills/_shared/templates/rules.md` | 作品固有のNGリスト・用語統一。`/novel-write` `/novel-check` `/novel-fix` `/novel-check-rules` が参照 |
+| `projects/$ARGUMENTS/state_log.md` | `.claude/skills/_shared/templates/state_log.md` | 回数・名前判明・認知・所持品などの状態の単一情報源。`/novel-write` が執筆前に参照し執筆後に追記、`/novel-check-state` が照合 |
+
+生成ルール:
+- コピー元を Read し、内容をそのまま書き出す。ただし1行目の見出しは作品用に置き換える（例: `# 状態ログ（state_log.md テンプレート）` → `# 状態ログ`、`# プロジェクト固有ルール（rules.md テンプレート）` → `# プロジェクト固有ルール`）
+- 「運用ルール」節はそのまま残す（運用時の参照用）
+- 表の中の例示行（空行や `| 1 | | |` 等）はそのまま残してよい。中身はテンプレート状態のまま＝未記入として扱われる
 
 #### シリーズ新規作成時の追加テンプレート
 
@@ -293,7 +312,7 @@ description: 小説プロジェクトの新規作成。指定したフォルダ�
 
 #### シリーズ巻ディレクトリのテンプレート
 
-巻ディレクトリには単体作品と同じ5ファイル(character.md / plot.md / plot_draft.md / idea_notes.md / worldbuilding.md)を作成する。ただし以下の2ファイルは、シリーズ作品向けに冒頭の注意書きを変更する：
+巻ディレクトリには単体作品と同じ7ファイル(character.md / plot.md / plot_draft.md / idea_notes.md / worldbuilding.md / rules.md / state_log.md)を作成する。state_log.md は巻ごとに独立させる（前巻からの持ち越し状態がある場合は、前巻の state_log.md の最終値を初期行として転記する）。ただし以下の2ファイルは、シリーズ作品向けに冒頭の注意書きを変更する：
 
 **character.md（シリーズ巻用）:**
 ```

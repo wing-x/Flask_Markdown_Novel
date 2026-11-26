@@ -47,7 +47,7 @@ description: 投稿準備・一括管理。タイトル・あらすじ・タグ�
 5. **`projects/$ARGUMENTS/catchcopy.md`** — キャッチコピー案（`/novel-title` で生成）
 
 **参照ファイル**:
-6. **`projects/$ARGUMENTS/plot.md`** — プロット（章構成・部構造の参照）
+6. **プロット**（章構成・部構造の参照。`.claude/skills/_shared/references/plot-sources.md` の規約に従い、`plot_draft_overview.md` → `plot_overview.md` → `plot_draft.md` → `plot.md` の順で最初に中身のあるものを使用）
 7. **`projects/$ARGUMENTS/character.md`** — キャラクター設定
 8. **`projects/$ARGUMENTS/check_result.md`** — 総合チェック結果（未解決問題の確認）
 

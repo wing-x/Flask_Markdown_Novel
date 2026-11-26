@@ -116,7 +116,7 @@ description: キャラクターの思考ロジック・推論プロセスが人�
 - `worldbuilding.md` — 世界観
 
 **プロットソース**
-- `plot_overview.md` / `plot_draft_overview.md` / `plot.md` / `plot_draft.md` — 検出した思考が、キャラの設計意図と整合しているかの参照
+- プロット（`.claude/skills/_shared/references/plot-sources.md` の規約に従い、`plot_draft_overview.md` → `plot_overview.md` → `plot_draft.md` → `plot.md` の順で最初に中身のあるもの）— 検出した思考が、キャラの設計意図と整合しているかの参照
 
 **本文**
 - `chapter*.txt` または `part*/chapter*.txt` — 全章

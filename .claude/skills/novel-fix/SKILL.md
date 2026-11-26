@@ -24,10 +24,11 @@ description: チェック結果に基づく修正およびリライト。check_r
 
 以下のファイルを読み込んでください（存在するもののみ）：
 
-**プロットソース（分割済みファイル優先、話単位 > 部単位 > 未分割）:**
-- `plot_chapters/chapter*.md` または `plot_draft_chapters/chapter*.md` が存在する場合 → 話単位分割を使用。修正対象の章の話単位ファイルのみ読み込む
-- `plot_overview.md` + `plot_part*.md` が存在する場合 → 部単位分割を使用。修正対象の章が属する部のみ読み込む
-- 分割済みが存在しない場合 → `plot_draft.md`（優先）または `plot.md` を使用
+**プロットソース（`.claude/skills/_shared/references/plot-sources.md` の規約に従う。話単位 > 部単位 > 未分割、同じ粒度では詳細版系列 `plot_draft_*` を優先）:**
+- `plot_draft_chapters/chapter*.md`（優先）または `plot_chapters/chapter*.md` が存在する場合 → 話単位分割を使用。修正対象の章の話単位ファイルのみ読み込む
+- `plot_draft_overview.md` + `plot_draft_part*.md`（優先）または `plot_overview.md` + `plot_part*.md` が存在する場合 → 部単位分割を使用。修正対象の章が属する部のみ読み込む
+- 分割済みが存在しない場合 → `plot_draft.md`（詳細版・優先）、無ければ `plot.md`（簡潔版）を使用。見出しだけの空テンプレートは存在しないものとして扱う
+- **注意**: `plot_part*.md` というグロブは `plot_draft_part*.md` にマッチしない。検出・連動更新では両系列を必ず別々に確認すること
 
 **タイムライン（分割済みファイル優先、話単位 > 部単位 > 未分割）:**
 - `timeline_chapters/chapter*.md` が存在する場合 → 修正対象の章の話単位タイムラインのみ読み込む
@@ -103,11 +104,11 @@ description: チェック結果に基づく修正およびリライト。check_r
 
 本文修正との整合性を検査し、必要に応じて修正する対象：
 
-**プロット系**（分割の有無に応じて全粒度に反映）
-- `plot.md` / `plot_draft.md`（未分割の場合）
-- `plot_part*.md`（部単位分割）
-- `plot_chapters/chapter*.md` / `plot_draft_chapters/chapter*.md`（話単位分割）
-- `plot_overview.md`（分割時の概要ファイル）
+**プロット系**（分割の有無に応じて全粒度・両系列に反映。存在し、中身があるファイルのみ）
+- `plot_draft.md` / `plot.md`（未分割）
+- `plot_draft_part*.md` / `plot_part*.md`（部単位分割。**グロブ `plot_part*.md` は `plot_draft_part*.md` にマッチしないため、両方を別々に確認する**）
+- `plot_draft_chapters/chapter*.md` / `plot_chapters/chapter*.md`（話単位分割）
+- `plot_draft_overview.md` / `plot_overview.md`（分割時の概要ファイル）
 
 **タイムライン系**（分割の有無に応じて全粒度に反映）
 - `timeline.md`（未分割）
@@ -118,6 +119,10 @@ description: チェック結果に基づく修正およびリライト。check_r
 **設定ファイル系**
 - `character.md`
 - `worldbuilding.md`
+
+**状態・引き継ぎ系**（存在する場合のみ）
+- `state_log.md`（回数・名前判明・認知・所持品・イベント発生などの状態の単一情報源）
+- `handoff_after_partNN.md`（修正した話が属する部のハンドオフ。「確定した要素」「各キャラの最終状態」「未解決要素」に影響する修正の場合のみ）
 
 ### 連動更新の判定基準
 
@@ -133,6 +138,8 @@ description: チェック結果に基づく修正およびリライト。check_r
 | アイテム・特殊ルール・用語の追加/変更 | worldbuilding.md、プロット系の伏線一覧（伏線関連の場合） |
 | 伏線の設置・回収位置の変更 | プロット系の伏線一覧（該当話・概要） |
 | 新規キャラクターの導入・既存キャラクターの削除 | character.md、プロット系の該当話、timeline系（登場タイミング） |
+| デート・連絡先交換・名前判明・正体の認知・天丼・イベント発生・物品の所在の追加/削除/話の移動、回数表現（「○回目」等）の変更 | state_log.md（該当テーブルの行）、handoff_after_partNN.md（確定要素・キャラ最終状態に関わる場合） |
+| 部の終盤（ハンドオフ作成済みの部）でのキャラの状態・知識・確定事項の変更 | handoff_after_partNN.md |
 | 文体・表現・誤字・言い換えのみの修正（意味不変） | **連動不要** |
 
 ### 実行ルール
@@ -143,6 +150,7 @@ description: チェック結果に基づく修正およびリライト。check_r
 4. 分割ファイルが存在する場合は、話単位・部単位・概要の全粒度に同じ整合化を反映する（粒度が「両方」で運用されている場合は両方必ず反映）
 5. ユーザーへの確認は行わず即座に修正を実行する
 6. 連動修正の内容は、そのモードの完了報告テーブルに「連動修正」欄として必ず記載する
+7. **state_log.md だけは順序が逆**: state_log.md の運用ルール（「まず state_log を更新→本文を修正」）に従い、状態に関わる本文修正では、修正内容が確定した時点で**本文の Edit より先に** state_log.md を更新する。state_log.md が存在しない場合はスキップする（勝手に新規作成しない）
 
 ### 連動更新の品質基準
 
@@ -537,7 +545,7 @@ state_log.md と本文の両方に修正が必要な場合、**state_log.md を�
 
 1. **問題の可視化**: 対象区間の章一覧と各章の性質を表にして提示
 2. **改善案の提示**: シーン挿入型 / 章内組替型 / 章間移動型 のいずれかで提案
-3. **影響ファイルの列挙**: plot_draft.md、plot.md、timeline.md、および分割済みファイル（plot_overview.md、plot_partNN.md、plot_chapters/chapterNN.md、plot_draft_chapters/chapterNN.md、timeline_overview.md、timeline_partNN.md、timeline_chapters/chapterNN.md）のうち修正が必要なファイルを明示
+3. **影響ファイルの列挙**: plot_draft.md、plot.md、timeline.md、および分割済みファイル（plot_draft_overview.md、plot_overview.md、plot_draft_partNN.md、plot_partNN.md、plot_draft_chapters/chapterNN.md、plot_chapters/chapterNN.md、timeline_overview.md、timeline_partNN.md、timeline_chapters/chapterNN.md）のうち修正が必要なファイルを明示
 
 ##### 読者体験の改善
 
@@ -1015,7 +1023,7 @@ check_result.md を読み込み、⏸️ 保留マークの付いた項目を一
 1. 指摘された章ファイルを**全文読み込む**（該当箇所前後だけでなく、シーン全体の文脈を把握するため）
 2. 引用がある場合は Grep で正確な行番号を特定する
 3. 章番号のみの場合は、指摘内容から推定される該当箇所を特定する
-4. 必要に応じて、プロットの該当節を読み込む（優先順位「話単位 `*_chapters/chapterNN.md` > 部単位 `plot_part*.md` の `### 第N話` セクション > 未分割プロットの該当節」）
+4. 必要に応じて、プロットの該当節を読み込む（優先順位「話単位 `*_chapters/chapterNN.md` > 部単位 `plot_draft_part*.md` / `plot_part*.md` の `### 第N話` セクション > 未分割プロットの該当節」）
 5. 必要に応じて、character.md の該当キャラクターの設定を読み込む
 
 **読み込み前に修正案を出してはならない。**

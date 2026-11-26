@@ -6,7 +6,7 @@
 
 > **「入れる情報を増やすより、入れない情報を選ぶ」**
 
-Claude に全プロットと全設定を渡して書かせるのではなく、必要最小限の情報だけを渡して執筆精度を最大化する。設計メモ (「読者への効果」「伏線メモ」「設計意図」) は執筆時のコンテキストに入れず、執筆後のレビュー時にのみ参照する。
+Claude に全プロットと全設定を渡して書かせるのではなく、必要最小限の情報だけを渡して執筆精度を最大化する。具体的には「該当話のプロット節だけを読む（話単位分割）」「前の部は本文ではなくハンドオフで引き継ぐ」ことでコンテキストを絞る。詳細版プロットに含まれる設計メモ (「読者への効果」「伏線メモ」「設計意図」) は執筆意図の参照情報として読んでよいが、本文に転記してはならない（`references/plot-sources.md` 3節）。
 
 ## 構成
 
@@ -18,10 +18,14 @@ _shared/
 │   ├── forbidden-patterns.md             (禁止語彙・禁止パターン集)
 │   ├── monologue-guidelines.md           (内心モノローグの書き方)
 │   ├── dialogue-guidelines.md            (台詞の書き方)
-│   └── consistency-checklist.md          (整合性チェック項目・汎用版)
+│   ├── consistency-checklist.md          (整合性チェック項目・汎用版)
+│   ├── prose-benchmarks.md               (文章密度の実例集)
+│   └── plot-sources.md                   (プロットファイルの役割・優先順位・見出し規約)
 └── templates/
     ├── writing-contract.md               (部単位の執筆契約テンプレ)
-    └── handoff-document.md               (部間ハンドオフテンプレ)
+    ├── handoff-document.md               (部間ハンドオフテンプレ)
+    ├── rules.md                          (作品固有ルール集テンプレ)
+    └── state_log.md                      (状態ログテンプレ)
 ```
 
 ## どのスキルから参照されるか
@@ -33,8 +37,12 @@ _shared/
 | `references/monologue-guidelines.md` | novel-write / novel-check | 内心描写を書く/チェックするとき |
 | `references/dialogue-guidelines.md` | novel-write / novel-check | 台詞を書く/チェックするとき |
 | `references/consistency-checklist.md` | novel-check / novel-check-plot | 整合性チェック時 |
-| `templates/writing-contract.md` | novel-plot (モードF・部分割) | 部単位プロット完成時 |
-| `templates/handoff-document.md` | novel-write / novel-plot | 部の執筆完了時 |
+| `references/prose-benchmarks.md` | novel-write / novel-check / novel-fix | 本文生成時・チェック時・削減時 |
+| `references/plot-sources.md` | プロットを読む全スキル | ステップ1のプロットソース決定時・プロット書き出し時 |
+| `templates/writing-contract.md` | novel-plot (モードG) → novel-write が参照 | 部単位プロット完成時 |
+| `templates/handoff-document.md` | novel-plot (モードH) が生成 → novel-write / novel-fix が参照 | 部の執筆完了時に生成、次の部の執筆開始時に参照 |
+| `templates/rules.md` | novel-new-project が生成 → novel-check-rules / novel-write / novel-check / novel-fix が参照 | プロジェクト作成時 |
+| `templates/state_log.md` | novel-new-project が生成 → novel-write が参照・追記、novel-check-state が照合、novel-fix が連動更新 | プロジェクト作成時 |
 
 ## 作品固有ルールとの関係
 

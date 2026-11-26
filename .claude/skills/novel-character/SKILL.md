@@ -26,11 +26,11 @@ description: 小説キャラクター設定の作成・編集。キャラクタ�
 
 1. **`projects/$ARGUMENTS/character.md`** — 既存キャラクター設定
 
-**プロットソース（分割済みファイル優先）:**
-- `projects/$ARGUMENTS/plot_overview.md` が存在する場合 → `plot_overview.md` を使用（キャラクター設定には概要で十分。部別ファイルは必要に応じて読み込む）
-- 分割済みが存在しない場合:
-  2. **`projects/$ARGUMENTS/plot_draft.md`** — プロット草稿（キャラクター候補の抽出元）
-  3. **`projects/$ARGUMENTS/plot.md`** — プロット展開案
+**プロットソース（`.claude/skills/_shared/references/plot-sources.md` の規約に従う）:**
+- 分割済みの場合は概要ファイルを使用（キャラクター設定には概要で十分。部別・話単位ファイルは必要に応じて読み込む）: `plot_draft_overview.md`（優先）→ `plot_overview.md`
+- 分割済みが存在しない場合（見出しだけの空テンプレートは存在しないものとして扱う）:
+  2. **`projects/$ARGUMENTS/plot_draft.md`** — 詳細版プロット（キャラクター候補の抽出元・優先）
+  3. **`projects/$ARGUMENTS/plot.md`** — 簡潔版プロット（詳細版が無い場合の代替）
 
 4. **`projects/$ARGUMENTS/idea_notes.md`** — アイデアノート（コンセプトからのキャラクター生成用）
 
@@ -59,9 +59,9 @@ description: 小説キャラクター設定の作成・編集。キャラクタ�
 - character.mdに既にキャラクターがいる場合に選択可能
 - キャラクター名を一覧表示し、編集対象を選択してもらう
 
-**C. プロット草稿からキャラクター一括生成**
+**C. 詳細版プロット（plot_draft.md）からキャラクター一括生成**
 - plot_draft.mdが存在する場合に選択可能
-- 草稿全体（登場人物の追加設定・各章の展開・伏線一覧等）からキャラクター情報を抽出・合成
+- 詳細版全体（登場人物の追加設定・各章の展開・伏線一覧等）からキャラクター情報を抽出・合成
 - character.mdに未定義のキャラクターを一覧表示し、生成対象を選択してもらう
 - 「全員一括生成」または「個別選択」が可能
 

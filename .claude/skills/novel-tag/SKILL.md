@@ -24,11 +24,14 @@ description: カクヨム投稿向けのタグを生成。プロット・キャ�
 
 以下のファイルを読み込んでください（存在するもののみ）：
 
-**プロットソース（分割済みファイル優先）:**
-- `projects/$ARGUMENTS/plot_overview.md` が存在する場合 → `plot_overview.md` を使用（タグ生成には概要で十分。部別ファイルは不要）
+**プロットソース（`.claude/skills/_shared/references/plot-sources.md` の規約に従う）:**
+- 分割済みの場合は概要ファイルを使用（タグ生成には概要で十分。部別・話単位ファイルは不要）:
+  1. `projects/$ARGUMENTS/plot_draft_overview.md`（詳細版の概要・優先）
+  2. `projects/$ARGUMENTS/plot_overview.md`（簡潔版の概要）
 - 分割済みが存在しない場合:
-  1. **`projects/$ARGUMENTS/plot.md`** — プロット展開案（優先）
-  2. **`projects/$ARGUMENTS/plot_draft.md`** — プロット草稿（plot.mdがない場合の代替）
+  1. **`projects/$ARGUMENTS/plot_draft.md`** — 詳細版プロット（優先）
+  2. **`projects/$ARGUMENTS/plot.md`** — 簡潔版プロット（詳細版が無い場合の代替）
+- 見出しだけの空テンプレートは存在しないものとして扱い、次の候補に進む
 
 **その他の設定ファイル:**
 3. **`projects/$ARGUMENTS/character.md`** — キャラクター設定
@@ -39,7 +42,7 @@ description: カクヨム投稿向けのタグを生成。プロット・キャ�
 
 ### ステップ2: プロットの分析
 
-plot.md を分析し、以下の要素を抽出してください：
+ステップ1で決定したプロットソースを分析し、以下の要素を抽出してください：
 
 - **ジャンル**: 恋愛、ファンタジー、SF、ミステリー、ホラーなど
 - **舞台・設定**: 学園、異世界、現代日本、職場など

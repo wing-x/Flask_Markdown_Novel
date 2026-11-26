@@ -133,12 +133,14 @@
 - `projects/{作品名}/character.md` (またはシリーズ聖典 `characters_master.md`)
 - `projects/{作品名}/worldbuilding.md`
 - プロット（優先順位「話単位 > 部単位 > 未分割」）:
-  - 話単位: `projects/{作品名}/plot_chapters/chapter{NN}.md` または `plot_draft_chapters/chapter{NN}.md`（書いている話のファイルのみ）
-  - 部単位: `projects/{作品名}/plot_part{NN}.md`（この部のプロットのみ）
+  - 話単位: `projects/{作品名}/plot_draft_chapters/chapter{NN}.md` または `plot_chapters/chapter{NN}.md`（書いている話のファイルのみ）
+  - 部単位: `projects/{作品名}/plot_draft_part{NN}.md` または `plot_part{NN}.md`（この部のプロットのみ）
 - タイムライン（同じ優先順位）:
   - 話単位: `projects/{作品名}/timeline_chapters/chapter{NN}.md`（書いている話のファイルのみ）
   - 部単位: `projects/{作品名}/timeline_part{NN}.md`（この部のタイムラインのみ）
 - `projects/{作品名}/writing_contract_part{NN}.md` (このファイル)
+- `projects/{作品名}/handoff_after_part{前のNN}.md` (直前の部のハンドオフ。存在する場合)
+- `projects/{作品名}/state_log.md` (状態ログ。存在する場合)
 - 直前の部の**最終章ファイル** (部の最初の章を書くときのみ)
 - 直前の章ファイル (連続する章を書くときのみ)
 - `.claude/skills/_shared/references/style-rules.md`
@@ -146,7 +148,7 @@
 
 ### 読まないファイル (執筆時)
 
-- `plot_draft_*` (草稿・設計メモ)
+- 書いている話以外の `plot_draft_*` / `plot_*`（詳細版プロットは該当話の節だけを読む。節内の「読者への効果」「伏線」等の設計メモは意図の参照に留め、本文に転記しない。`_shared/references/plot-sources.md` 3節）
 - `idea_notes.md` (企画メモ)
 - 設計系メモファイル (「読者への効果」「伏線設計メモ」等を含むもの)
 - 現在の部と関係ない他部のプロット・タイムライン

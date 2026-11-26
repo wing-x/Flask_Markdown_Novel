@@ -32,10 +32,10 @@ description: 小説の総合品質チェック。整合性・表記揺れ・ペ�
 
 以下のファイルを読み込んでください（存在するもののみ）：
 
-**プロットソース（分割済みファイル優先、話単位 > 部単位 > 未分割）:**
-- `plot_chapters/chapter*.md` または `plot_draft_chapters/chapter*.md` が存在する場合 → 話単位分割を使用。スコープC/C-Partでは該当章/該当部の話単位ファイルのみ読み込む
-- `plot_overview.md` + `plot_part*.md` が存在する場合 → 部単位分割を使用。スコープCの場合は該当部のみ読み込む
-- 分割済みが存在しない場合 → `plot_draft.md`（優先）または `plot.md` を使用
+**プロットソース（`.claude/skills/_shared/references/plot-sources.md` の規約に従う。話単位 > 部単位 > 未分割、同じ粒度では詳細版系列 `plot_draft_*` を優先）:**
+- `plot_draft_chapters/chapter*.md`（優先）または `plot_chapters/chapter*.md` が存在する場合 → 話単位分割を使用。スコープC/C-Partでは該当章/該当部の話単位ファイルのみ読み込む
+- `plot_draft_overview.md` + `plot_draft_part*.md`（優先）または `plot_overview.md` + `plot_part*.md` が存在する場合 → 部単位分割を使用。スコープCの場合は該当部のみ読み込む
+- 分割済みが存在しない場合 → `plot_draft.md`（詳細版・優先）、無ければ `plot.md`（簡潔版）を使用。見出しだけの空テンプレートは存在しないものとして扱う
 
 **タイムライン（分割済みファイル優先、話単位 > 部単位 > 未分割）:**
 - `timeline_chapters/chapter*.md` が存在する場合 → 話単位分割を使用。スコープC/C-Partでは該当章/該当部の話単位ファイルのみ読み込む
@@ -80,8 +80,8 @@ description: 小説の総合品質チェック。整合性・表記揺れ・ペ�
 
 **C-Part. 部単位チェック**（部構造がある場合のみ選択可能）
 - 指定した部（例：第1部、第2部）の全章を対象に、5つの観点を一括チェック
-- **コンテキスト削減**: 話単位分割があれば該当部に属する話の `plot_chapters/chapter*.md` と `timeline_chapters/chapter*.md`、なければ該当部の `plot_partNN.md` と `timeline_partNN.md` のみ読み込む（他の部のプロット・タイムラインは読み込まない）
-- `plot_overview.md` と `timeline_overview.md` は概要情報として読み込む
+- **コンテキスト削減**: 話単位分割があれば該当部に属する話の `plot_draft_chapters/chapter*.md`（または `plot_chapters/chapter*.md`）と `timeline_chapters/chapter*.md`、なければ該当部の `plot_draft_partNN.md`（または `plot_partNN.md`）と `timeline_partNN.md` のみ読み込む（他の部のプロット・タイムラインは読み込まない）
+- 概要ファイル（`plot_draft_overview.md` または `plot_overview.md`）と `timeline_overview.md` は概要情報として読み込む
 
 **D. チェック項目の管理のみ**
 - チェックを実行せず、check_notes.md の閲覧・追記・編集・削除のみを行う
@@ -115,7 +115,7 @@ tags.md やユーザーの入力から、想定ターゲット読者を確定す
 - **スコープA**: この巻の全設定ファイル＋全章ファイル＋全プロット・タイムライン
 - **スコープB**: スコープA＋シリーズ聖典＋過去巻サマリー＋伏線マスターリスト
 - **スコープC**: 指定ファイル＋関連する設定ファイル
-- **スコープC-Part**: 該当部の章ファイル＋`plot_overview.md`＋該当部のプロット（話単位があれば該当部の `plot_chapters/chapter*.md` 群、無ければ `plot_partNN.md`）＋`timeline_overview.md`＋該当部のタイムライン（話単位があれば `timeline_chapters/chapter*.md` 群、無ければ `timeline_partNN.md`）＋共通設定ファイル（character.md, worldbuilding.md, check_notes.md, tags.md, synopsis.md）。**他の部のプロット・タイムラインは読み込まない**
+- **スコープC-Part**: 該当部の章ファイル＋概要ファイル（`plot_draft_overview.md` または `plot_overview.md`）＋該当部のプロット（話単位があれば該当部の `plot_draft_chapters/chapter*.md`（または `plot_chapters/chapter*.md`）群、無ければ `plot_draft_partNN.md`（または `plot_partNN.md`））＋`timeline_overview.md`＋該当部のタイムライン（話単位があれば `timeline_chapters/chapter*.md` 群、無ければ `timeline_partNN.md`）＋共通設定ファイル（character.md, worldbuilding.md, check_notes.md, tags.md, synopsis.md）。**他の部のプロット・タイムラインは読み込まない**
 
 ### ステップ4: 全観点チェックの実行
 

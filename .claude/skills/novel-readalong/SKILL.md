@@ -47,10 +47,10 @@ description: 1話ずつ本文を読み進めながら、過去話との矛盾を
 
 1. **`character.md`** — キャラクター設定(呼称・口調・性格・能力の参照基準)
 2. **`worldbuilding.md`** — 世界観設定(ルール・場所・用語の参照基準)
-3. **プロット**(分割済みファイル優先):
-   - `plot_chapters/chapter*.md` または `plot_draft_chapters/chapter*.md`(話単位)
-   - `plot_overview.md` + `plot_part*.md`(部単位)
-   - `plot_draft.md` または `plot.md`(未分割)
+3. **プロット**(`.claude/skills/_shared/references/plot-sources.md` の規約に従う。分割済みファイル優先、同じ粒度では詳細版系列 `plot_draft_*` を優先):
+   - `plot_draft_chapters/chapter*.md` または `plot_chapters/chapter*.md`(話単位)
+   - `plot_draft_overview.md` + `plot_draft_part*.md` または `plot_overview.md` + `plot_part*.md`(部単位)
+   - `plot_draft.md`(詳細版) → 無ければ `plot.md`(簡潔版)(未分割。見出しだけの空テンプレートは存在しないものとして扱う)
 4. **タイムライン**(分割済みファイル優先):
    - `timeline_chapters/chapter*.md`(話単位)
    - `timeline_overview.md` + `timeline_part*.md`(部単位)

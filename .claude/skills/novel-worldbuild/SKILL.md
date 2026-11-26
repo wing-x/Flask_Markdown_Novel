@@ -26,11 +26,11 @@ description: 小説の世界観設定を作成・編集。舞台、社会構造�
 
 1. **`projects/$ARGUMENTS/worldbuilding.md`** — 既存の世界観設定
 
-**プロットソース（分割済みファイル優先）:**
-- `projects/$ARGUMENTS/plot_overview.md` が存在する場合 → `plot_overview.md` を使用（世界観生成には概要で十分。部別ファイルは必要に応じて読み込む）
-- 分割済みが存在しない場合:
-  2. **`projects/$ARGUMENTS/plot_draft.md`** — プロット草稿（世界観要素の抽出元）
-  3. **`projects/$ARGUMENTS/plot.md`** — プロット展開案
+**プロットソース（`.claude/skills/_shared/references/plot-sources.md` の規約に従う）:**
+- 分割済みの場合は概要ファイルを使用（世界観生成には概要で十分。部別・話単位ファイルは必要に応じて読み込む）: `plot_draft_overview.md`（優先）→ `plot_overview.md`
+- 分割済みが存在しない場合（見出しだけの空テンプレートは存在しないものとして扱う）:
+  2. **`projects/$ARGUMENTS/plot_draft.md`** — 詳細版プロット（世界観要素の抽出元・優先）
+  3. **`projects/$ARGUMENTS/plot.md`** — 簡潔版プロット（詳細版が無い場合の代替）
 
 4. **`projects/$ARGUMENTS/character.md`** — キャラクター設定（世界観との整合性確認用）
 5. **`projects/$ARGUMENTS/idea_notes.md`** — アイデアノート（コンセプトからの世界観生成用）

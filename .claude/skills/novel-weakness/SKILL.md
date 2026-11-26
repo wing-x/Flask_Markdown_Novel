@@ -56,10 +56,10 @@ description: プロットをWeb小説読者目線で弱点分析する専用ス�
 
 以下のファイルを読み込む（存在するもののみ）：
 
-**プロットソース（分割済みファイル優先、話単位 > 部単位 > 未分割）:**
-- `plot_chapters/chapter*.md` または `plot_draft_chapters/chapter*.md` が存在する場合 → 話単位分割を使用。スコープB/Cでは該当範囲のみ読み込む
-- `plot_overview.md` + `plot_part*.md`（または `plot_draft_overview.md` + `plot_draft_part*.md`）が存在する場合 → 部単位分割を使用。スコープBでは該当部のみ読み込む
-- 分割済みが存在しない場合 → `plot_draft.md`（優先）または `plot.md`
+**プロットソース（`.claude/skills/_shared/references/plot-sources.md` の規約に従う。話単位 > 部単位 > 未分割、同じ粒度では詳細版系列 `plot_draft_*` を優先）:**
+- `plot_draft_chapters/chapter*.md`（優先）または `plot_chapters/chapter*.md` が存在する場合 → 話単位分割を使用。スコープB/Cでは該当範囲のみ読み込む
+- `plot_draft_overview.md` + `plot_draft_part*.md`（優先）または `plot_overview.md` + `plot_part*.md` が存在する場合 → 部単位分割を使用。スコープBでは該当部のみ読み込む
+- 分割済みが存在しない場合 → `plot_draft.md`（詳細版・優先）、無ければ `plot.md`（簡潔版）。見出しだけの空テンプレートは存在しないものとして扱う
 - どちらも存在しない場合はエラー。先に `/novel-plot` を実行するよう案内
 
 **その他の設定ファイル（参照用、照合のため必要な分だけ読む）:**

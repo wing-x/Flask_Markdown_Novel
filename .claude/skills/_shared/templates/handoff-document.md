@@ -4,7 +4,8 @@
 
 **根本思想**: 前の部の本文をすべて読み返させるのではなく、**要約と確定事項だけ**を渡す。「入れる情報を増やすより、入れない情報を選ぶ」。
 
-参照元: `novel-write` (部の執筆完了時)、`novel-plot` (次の部のプロット作成時)
+生成元: `novel-plot` モードH（部の執筆完了後）
+参照元: `novel-write`（次の部の最初の話を書くとき・ステップ1-B）、`novel-fix`（連動更新）、`novel-plot`（次の部のプロット作成時）
 
 ---
 
@@ -137,7 +138,8 @@
 - `projects/{作品名}/worldbuilding.md`
 - `projects/{作品名}/handoff_after_part{前のN}.md` (このファイル)
 - `projects/{作品名}/writing_contract_part{次のN}.md`
-- プロット（優先順位「話単位 > 部単位」）: `projects/{作品名}/plot_draft_chapters/chapter{XX}.md`（次の部に属する話のファイル群）または `projects/{作品名}/plot_part{次のN}.md`
+- プロット（優先順位「話単位 > 部単位」、同じ粒度では詳細版系列を優先）: `projects/{作品名}/plot_draft_chapters/chapter{XX}.md`（次の部に属する話のファイル群）または `projects/{作品名}/plot_draft_part{次のN}.md` / `plot_part{次のN}.md`
+- `projects/{作品名}/state_log.md`（存在する場合。回数・名前判明・認知などの現在値）
 - タイムライン（同じ優先順位）: `projects/{作品名}/timeline_chapters/chapter{XX}.md`（次の部に属する話のファイル群）または `projects/{作品名}/timeline_part{次のN}.md`
 - この部の**最終章のファイル** (`chapter{XX}.txt`)
 - `.claude/skills/_shared/references/style-rules.md`
