@@ -21,6 +21,8 @@ _shared/
 │   ├── consistency-checklist.md          (整合性チェック項目・汎用版)
 │   ├── prose-benchmarks.md               (文章密度の実例集)
 │   └── plot-sources.md                   (プロットファイルの役割・優先順位・見出し規約)
+├── scripts/
+│   └── text_metrics.py                   (本文の機械計測。style-rules.md の定量ルール一覧で判定)
 └── templates/
     ├── writing-contract.md               (部単位の執筆契約テンプレ)
     ├── handoff-document.md               (部間ハンドオフテンプレ)
@@ -39,10 +41,25 @@ _shared/
 | `references/consistency-checklist.md` | novel-check / novel-check-plot | 整合性チェック時 |
 | `references/prose-benchmarks.md` | novel-write / novel-check / novel-fix | 本文生成時・チェック時・削減時 |
 | `references/plot-sources.md` | プロットを読む全スキル | ステップ1のプロットソース決定時・プロット書き出し時 |
+| `scripts/text_metrics.py` | novel-write / novel-check / novel-fix (モードF) / novel-critique | 章の保存後の検証・チェック時の件数計測（数える項目は目視で数えない） |
 | `templates/writing-contract.md` | novel-plot (モードG) → novel-write が参照 | 部単位プロット完成時 |
 | `templates/handoff-document.md` | novel-plot (モードH) が生成 → novel-write / novel-fix が参照 | 部の執筆完了時に生成、次の部の執筆開始時に参照 |
 | `templates/rules.md` | novel-new-project が生成 → novel-check-rules / novel-write / novel-check / novel-fix が参照 | プロジェクト作成時 |
 | `templates/state_log.md` | novel-new-project が生成 → novel-write が参照・追記、novel-check-state が照合、novel-fix が連動更新 | プロジェクト作成時 |
+
+## 数値ルールの一元化
+
+内心の個数・台詞の長さ・読点の数などの上限値は、`references/style-rules.md` の「0. 定量ルール一覧」だけに書く。各スキルの本文には数値を書き写さず、IDとキー（例: F-1 `monologues_per_chapter`）で参照する。`scripts/text_metrics.py` も同じ表を読み込むため、表を直せばスキルとスクリプトの両方に反映される。作品ごとの調整は `projects/{作品名}/rules.md` の「定量ルールの上書き」で行う。
+
+## スキル本体の分割（モード別ファイル）
+
+モードが互いに排他的な大型スキルは、SKILL.md に「状態確認・モード選択・共通ルール」だけを残し、各モードの手順を同じスキルのディレクトリ内に分けている。選ばれたモードのファイルだけを読むことで、使わないモードの説明でコンテキストを消費しない。
+
+| スキル | 分割先 |
+|---|---|
+| novel-fix | `novel-fix/modes/mode-a.md`〜`mode-f.md` |
+| novel-plot | `novel-plot/modes/mode-e.md`〜`mode-h.md`、`modes/auto-generate.md`（ステップ6）、`references/output-formats.md` |
+| novel-write | `novel-write/modes/mode-b.md` / `mode-d.md` / `mode-e.md` / `parallel.md`（並行執筆） |
 
 ## 作品固有ルールとの関係
 
